@@ -1,0 +1,85 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/dist/**",
+  "**/generated/**",
+  "**/node_modules/**",
+  "**/target/**",
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+]
+
+[smells]
+mode = "comment"
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# Language linters
+[[plugin]]
+name = "mypy"
+mode = "comment"
+affects_cache = ["pyproject.toml"]
+
+[[plugin]]
+name = "ruff"
+mode = "comment"
+affects_cache = ["pyproject.toml"]
+drivers = [
+  "lint",
+  "fmt",
+]
+
+# Security scanners
+[[plugin]]
+name = "bandit"
+
+[[plugin]]
+name = "trufflehog"
+
+[[plugin]]
+name = "trivy"
+drivers = [
+  "config",
+]
+
+# Cross-language tools
+[[plugin]]
+name = "actionlint"
+
+[[plugin]]
+name = "yamllint"
+
+[[plugin]]
+name = "zizmor"
+
+[[plugin]]
+name = "shellcheck"
+
+# Downgrade mypy findings on test files to monitor — test scaffolding
+# legitimately uses type: ignore patterns and looser typing conventions.
+[[triage]]
+match.plugins = ["mypy"]
+match.file_patterns = ["tests/**"]
+set.mode = "monitor"
